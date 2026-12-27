@@ -26,8 +26,8 @@ describe('live vitals assets', () => {
     expect(r).toContain('Sitemap: https://tokencalc.othrys.be/sitemap.xml');
   });
 
-  it('og-image.svg is a local 1200x630 svg', () => {
-    const v = read('public/og-image.svg');
+  it('og-image.png is a local 1200x630 svg', () => {
+    const v = read('public/og-image.png');
     expect(v).toContain('<svg');
     expect(v).toContain('width="1200"');
     expect(v).toContain('height="630"');
@@ -36,7 +36,7 @@ describe('live vitals assets', () => {
 
   it('index.html has social tags and valid JSON-LD', () => {
     const html = read('index.html');
-    expect(html).toContain('property="og:image" content="https://tokencalc.othrys.be/og-image.svg"');
+    expect(html).toContain('property="og:image" content="https://tokencalc.othrys.be/og-image.png"');
     expect(html).toContain('twitter:card" content="summary_large_image"');
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const types = blocks.map((b) => b['@type']);
